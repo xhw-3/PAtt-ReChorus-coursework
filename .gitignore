@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+checkpoints/
+ReChorus/data/*/*.pkl
+ReChorus/data/*/*.csv
+ReChorus/data/*/ml-1m/
+ReChorus/data/*/*.zip
+results/*_predictions.npz

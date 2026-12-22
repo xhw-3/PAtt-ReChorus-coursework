@@ -1,0 +1,64 @@
+{
+  "Grocery_and_Gourmet_Food": {
+    "passed": true,
+    "users": 14681,
+    "items": 8713,
+    "rows": {
+      "train": 121892,
+      "dev": 14681,
+      "test": 14681
+    },
+    "candidate_issues": {
+      "dev": {
+        "rows_with_duplicate_negatives": 6336,
+        "rows_with_user_history_overlap": 0
+      },
+      "test": {
+        "rows_with_duplicate_negatives": 6363,
+        "rows_with_user_history_overlap": 0
+      }
+    },
+    "positive_targets_unseen_in_train": {
+      "dev": 54,
+      "test": 170
+    },
+    "ties_train_dev": 5154,
+    "ties_dev_test": 4839,
+    "sha256": {
+      "train": "75847958fbcfec35dd0a20bda43432c22a5d7e5b5fe571fef0b25ff580b475f4",
+      "dev": "39a17a018a883991cce4404a0e9d38bc7f1fda09fb8fafabd3b3e5811fdb9c80",
+      "test": "3e0ac1cf6acc4e4a96964e7334a0a2f592097197ad36f25dc6b336154f834aa4"
+    }
+  },
+  "MovieLens_1M": {
+    "passed": true,
+    "users": 6034,
+    "items": 3125,
+    "rows": {
+      "train": 562308,
+      "dev": 6034,
+      "test": 6034
+    },
+    "candidate_issues": {
+      "dev": {
+        "rows_with_duplicate_negatives": 0,
+        "rows_with_user_history_overlap": 0
+      },
+      "test": {
+        "rows_with_duplicate_negatives": 0,
+        "rows_with_user_history_overlap": 0
+      }
+    },
+    "positive_targets_unseen_in_train": {
+      "dev": 0,
+      "test": 0
+    },
+    "ties_train_dev": 1903,
+    "ties_dev_test": 1897,
+    "sha256": {
+      "train": "09640d3daaa8606dcb07c8f7cef46832df9612ddc80b3969438c0b2de423d734",
+      "dev": "eb6d14d33a3d625fef935a61f1067a24aa57c02a4733c5b33b2ad90a33928038",
+      "test": "5067be3ce2705b63f95ef22302c1aec095d8a081d1b42015b16e88b8cc382c6a"
+    }
+  }
+}

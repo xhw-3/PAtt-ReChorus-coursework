@@ -1,0 +1,27 @@
+CONFIG {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "patt", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__PAtt_patt__seed2026.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__PAtt_patt__seed2026.log"}
+Reading data from "/home/xuhaowei/下载/机器学习/PAtt-coursework/ReChorus/data", dataset = "Grocery_and_Gourmet_Food" 
+Counting dataset statistics...
+"# user": 14681, "# item": 8713, "# entry": 151254
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.5034 [6.5 s]	dev=(HR@10:0.4368,NDCG@10:0.2586) [0.3 s] *
+Epoch 2     loss=0.3842 [6.5 s]	dev=(HR@10:0.4598,NDCG@10:0.2794) [0.3 s] *
+Epoch 3     loss=0.3254 [6.4 s]	dev=(HR@10:0.4827,NDCG@10:0.2997) [0.3 s] *
+Epoch 4     loss=0.2706 [6.4 s]	dev=(HR@10:0.4994,NDCG@10:0.3208) [0.3 s] *
+Epoch 5     loss=0.2239 [6.3 s]	dev=(HR@10:0.5030,NDCG@10:0.3281) [0.3 s] *
+Epoch 6     loss=0.1862 [6.6 s]	dev=(HR@10:0.5141,NDCG@10:0.3369) [0.3 s] *
+Epoch 7     loss=0.1606 [6.5 s]	dev=(HR@10:0.5178,NDCG@10:0.3402) [0.3 s] *
+Epoch 8     loss=0.1397 [6.4 s]	dev=(HR@10:0.5194,NDCG@10:0.3442) [0.3 s] *
+Epoch 9     loss=0.1227 [6.5 s]	dev=(HR@10:0.5167,NDCG@10:0.3453) [0.3 s] *
+Epoch 10    loss=0.1110 [6.4 s]	dev=(HR@10:0.5134,NDCG@10:0.3416) [0.3 s]
+Epoch 11    loss=0.1022 [6.4 s]	dev=(HR@10:0.5140,NDCG@10:0.3446) [0.3 s]
+Epoch 12    loss=0.0950 [6.4 s]	dev=(HR@10:0.5147,NDCG@10:0.3467) [0.3 s] *
+Epoch 13    loss=0.0861 [6.4 s]	dev=(HR@10:0.5136,NDCG@10:0.3453) [0.3 s]
+Epoch 14    loss=0.0824 [6.4 s]	dev=(HR@10:0.5088,NDCG@10:0.3432) [0.3 s]
+Epoch 15    loss=0.0778 [6.4 s]	dev=(HR@10:0.5122,NDCG@10:0.3467) [0.3 s]
+Epoch 16    loss=0.0745 [6.4 s]	dev=(HR@10:0.5083,NDCG@10:0.3442) [0.3 s]
+Early stop at 16 based on dev result.
+
+Best Iter(dev)=   12	 dev=(HR@10:0.5147,NDCG@10:0.3467) [107.9 s] 
+Load model from /home/xuhaowei/下载/机器学习/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__PAtt_patt__seed2026.pt
+RESULT {"tag": "Grocery_and_Gourmet_Food__PAtt_patt__seed2026", "dataset": "Grocery_and_Gourmet_Food", "model": "PAtt", "attention_mode": "patt", "seed": 2026, "epochs_budget": 20, "parameters": 600128, "seconds": 112.84257396600151, "dev": {"HR@5": 0.4217015189700974, "NDCG@5": 0.3165858737504182, "HR@10": 0.5146788365915128, "NDCG@10": 0.34666392305094057, "HR@20": 0.6268646549962537, "NDCG@20": 0.3748765469689368}, "test": {"HR@5": 0.37538314828690145, "NDCG@5": 0.27280725540153106, "HR@10": 0.47088073019549076, "NDCG@10": 0.3036210811693639, "HR@20": 0.582521626592194, "NDCG@20": 0.33168986555559604}, "n_train_sequences": 107211, "n_test": 14681, "config": {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "patt", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__PAtt_patt__seed2026.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__PAtt_patt__seed2026.log"}}

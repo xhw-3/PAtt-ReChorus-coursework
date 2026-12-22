@@ -1,0 +1,11 @@
+test_metrics_include_pessimistic_ties (test_patt.ProbabilityAttentionTests.test_metrics_include_pessimistic_ties) ... ok
+test_no_future_leakage_even_with_multiple_blocks (test_patt.ProbabilityAttentionTests.test_no_future_leakage_even_with_multiple_blocks) ... ok
+test_normalizer_matches_unique_pairs (test_patt.ProbabilityAttentionTests.test_normalizer_matches_unique_pairs) ... ok
+test_padding_does_not_change_real_outputs (test_patt.ProbabilityAttentionTests.test_padding_does_not_change_real_outputs) ... ok
+test_singleton_batch_length_one_and_gradients (test_patt.ProbabilityAttentionTests.test_singleton_batch_length_one_and_gradients) ... ok
+test_vectorized_determinants_match_explicit_submatrices (test_patt.ProbabilityAttentionTests.test_vectorized_determinants_match_explicit_submatrices) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.250s
+
+OK

@@ -1,0 +1,30 @@
+CONFIG {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "hidden_size": 64, "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__GRU4Rec__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "attention_mode": "patt", "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__GRU4Rec__seed2027.log"}
+Reading data from "/home/xuhaowei/下载/机器学习/PAtt-coursework/ReChorus/data", dataset = "Grocery_and_Gourmet_Food" 
+Counting dataset statistics...
+"# user": 14681, "# item": 8713, "# entry": 151254
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.5032 [3.6 s]	dev=(HR@10:0.3784,NDCG@10:0.1979) [0.3 s] *
+Epoch 2     loss=0.4304 [3.6 s]	dev=(HR@10:0.3891,NDCG@10:0.2053) [0.3 s] *
+Epoch 3     loss=0.4168 [3.6 s]	dev=(HR@10:0.4256,NDCG@10:0.2316) [0.3 s] *
+Epoch 4     loss=0.3948 [3.6 s]	dev=(HR@10:0.4519,NDCG@10:0.2577) [0.3 s] *
+Epoch 5     loss=0.3763 [3.6 s]	dev=(HR@10:0.4578,NDCG@10:0.2606) [0.3 s] *
+Epoch 6     loss=0.3626 [3.7 s]	dev=(HR@10:0.4623,NDCG@10:0.2664) [0.3 s] *
+Epoch 7     loss=0.3517 [3.7 s]	dev=(HR@10:0.4695,NDCG@10:0.2736) [0.3 s] *
+Epoch 8     loss=0.3401 [3.6 s]	dev=(HR@10:0.4740,NDCG@10:0.2781) [0.3 s] *
+Epoch 9     loss=0.3260 [3.6 s]	dev=(HR@10:0.4714,NDCG@10:0.2832) [0.3 s] *
+Epoch 10    loss=0.3157 [3.6 s]	dev=(HR@10:0.4763,NDCG@10:0.2884) [0.3 s] *
+Epoch 11    loss=0.3030 [3.6 s]	dev=(HR@10:0.4793,NDCG@10:0.2880) [0.3 s]
+Epoch 12    loss=0.2939 [3.6 s]	dev=(HR@10:0.4867,NDCG@10:0.2932) [0.3 s] *
+Epoch 13    loss=0.2863 [3.6 s]	dev=(HR@10:0.4829,NDCG@10:0.2929) [0.3 s]
+Epoch 14    loss=0.2796 [3.6 s]	dev=(HR@10:0.4848,NDCG@10:0.2936) [0.3 s] *
+Epoch 15    loss=0.2684 [3.6 s]	dev=(HR@10:0.4876,NDCG@10:0.2955) [0.3 s] *
+Epoch 16    loss=0.2583 [3.6 s]	dev=(HR@10:0.4874,NDCG@10:0.2992) [0.3 s] *
+Epoch 17    loss=0.2495 [3.7 s]	dev=(HR@10:0.4878,NDCG@10:0.2957) [0.3 s]
+Epoch 18    loss=0.2421 [3.6 s]	dev=(HR@10:0.4860,NDCG@10:0.2947) [0.3 s]
+Epoch 19    loss=0.2349 [3.6 s]	dev=(HR@10:0.4883,NDCG@10:0.2988) [0.3 s]
+Epoch 20    loss=0.2269 [3.6 s]	dev=(HR@10:0.4908,NDCG@10:0.3036) [0.3 s] *
+
+Best Iter(dev)=   20	 dev=(HR@10:0.4908,NDCG@10:0.3036) [78.8 s] 
+Load model from /home/xuhaowei/下载/机器学习/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__GRU4Rec__seed2027.pt
+RESULT {"tag": "Grocery_and_Gourmet_Food__GRU4Rec__seed2027", "dataset": "Grocery_and_Gourmet_Food", "model": "GRU4Rec", "attention_mode": null, "seed": 2027, "epochs_budget": 20, "parameters": 586816, "seconds": 83.9018326940004, "dev": {"HR@5": 0.3760643007969484, "NDCG@5": 0.26652122337246403, "HR@10": 0.49083849873986785, "NDCG@10": 0.30364579944581505, "HR@20": 0.6080648457189565, "NDCG@20": 0.3331712428688775}, "test": {"HR@5": 0.3306995436278183, "NDCG@5": 0.2264859882620297, "HR@10": 0.4402288672433758, "NDCG@10": 0.2619773603606027, "HR@20": 0.562087051290784, "NDCG@20": 0.2926244134251372}, "n_train_sequences": 107211, "n_test": 14681, "config": {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "hidden_size": 64, "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__GRU4Rec__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "attention_mode": "patt", "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__GRU4Rec__seed2027.log"}}

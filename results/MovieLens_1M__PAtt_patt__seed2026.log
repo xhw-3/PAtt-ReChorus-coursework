@@ -1,0 +1,30 @@
+CONFIG {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "MovieLens_1M", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "patt", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/MovieLens_1M__PAtt_patt__seed2026.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/MovieLens_1M__PAtt_patt__seed2026.log"}
+Reading data from "/home/xuhaowei/下载/机器学习/PAtt-coursework/ReChorus/data", dataset = "MovieLens_1M" 
+Counting dataset statistics...
+"# user": 6034, "# item": 3125, "# entry": 574376
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.2777 [78.0 s]	dev=(HR@10:0.6848,NDCG@10:0.4151) [0.3 s] *
+Epoch 2     loss=0.1779 [65.4 s]	dev=(HR@10:0.7287,NDCG@10:0.4538) [0.3 s] *
+Epoch 3     loss=0.1566 [63.9 s]	dev=(HR@10:0.7604,NDCG@10:0.4893) [0.3 s] *
+Epoch 4     loss=0.1432 [64.4 s]	dev=(HR@10:0.7778,NDCG@10:0.5110) [0.3 s] *
+Epoch 5     loss=0.1357 [63.6 s]	dev=(HR@10:0.7859,NDCG@10:0.5201) [0.3 s] *
+Epoch 6     loss=0.1295 [60.8 s]	dev=(HR@10:0.7955,NDCG@10:0.5327) [0.3 s] *
+Epoch 7     loss=0.1259 [60.1 s]	dev=(HR@10:0.7962,NDCG@10:0.5362) [0.2 s] *
+Epoch 8     loss=0.1231 [58.8 s]	dev=(HR@10:0.7928,NDCG@10:0.5394) [0.2 s] *
+Epoch 9     loss=0.1201 [58.4 s]	dev=(HR@10:0.7995,NDCG@10:0.5470) [0.2 s] *
+Epoch 10    loss=0.1171 [59.5 s]	dev=(HR@10:0.8021,NDCG@10:0.5446) [0.3 s]
+Epoch 11    loss=0.1158 [59.6 s]	dev=(HR@10:0.8039,NDCG@10:0.5501) [0.3 s] *
+Epoch 12    loss=0.1145 [60.5 s]	dev=(HR@10:0.8081,NDCG@10:0.5524) [0.3 s] *
+Epoch 13    loss=0.1128 [55.5 s]	dev=(HR@10:0.8073,NDCG@10:0.5506) [0.2 s]
+Epoch 14    loss=0.1123 [44.8 s]	dev=(HR@10:0.8088,NDCG@10:0.5557) [0.2 s] *
+Epoch 15    loss=0.1096 [44.5 s]	dev=(HR@10:0.8127,NDCG@10:0.5581) [0.2 s] *
+Epoch 16    loss=0.1101 [43.3 s]	dev=(HR@10:0.8109,NDCG@10:0.5579) [0.2 s]
+Epoch 17    loss=0.1084 [39.9 s]	dev=(HR@10:0.8114,NDCG@10:0.5584) [0.2 s] *
+Epoch 18    loss=0.1075 [40.4 s]	dev=(HR@10:0.8114,NDCG@10:0.5594) [0.2 s] *
+Epoch 19    loss=0.1071 [41.0 s]	dev=(HR@10:0.8083,NDCG@10:0.5608) [0.2 s] *
+Epoch 20    loss=0.1067 [40.3 s]	dev=(HR@10:0.8141,NDCG@10:0.5615) [0.1 s] *
+
+Best Iter(dev)=   20	 dev=(HR@10:0.8141,NDCG@10:0.5615) [1107.4 s] 
+Load model from /home/xuhaowei/下载/机器学习/PAtt-coursework/checkpoints/MovieLens_1M__PAtt_patt__seed2026.pt
+RESULT {"tag": "MovieLens_1M__PAtt_patt__seed2026", "dataset": "MovieLens_1M", "model": "PAtt", "attention_mode": "patt", "seed": 2026, "epochs_budget": 20, "parameters": 242496, "seconds": 1111.8230521709993, "dev": {"HR@5": 0.6934040437520715, "NDCG@5": 0.5220373023945462, "HR@10": 0.8140536957242294, "NDCG@10": 0.5614790129959081, "HR@20": 0.9025522041763341, "NDCG@20": 0.5838001490781787}, "test": {"HR@5": 0.6498176997016905, "NDCG@5": 0.48479258011327636, "HR@10": 0.7741133576400397, "NDCG@10": 0.5252423678927638, "HR@20": 0.8768644348690753, "NDCG@20": 0.5513036683102029}, "n_train_sequences": 556274, "n_test": 6034, "config": {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "MovieLens_1M", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "patt", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/MovieLens_1M__PAtt_patt__seed2026.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/MovieLens_1M__PAtt_patt__seed2026.log"}}

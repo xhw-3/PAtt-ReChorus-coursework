@@ -1,0 +1,23 @@
+CONFIG {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "num_heads": 1, "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__SASRec__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "attention_mode": "patt", "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__SASRec__seed2027.log"}
+Reading data from "/home/xuhaowei/下载/机器学习/PAtt-coursework/ReChorus/data", dataset = "Grocery_and_Gourmet_Food" 
+Counting dataset statistics...
+"# user": 14681, "# item": 8713, "# entry": 151254
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.4947 [3.5 s]	dev=(HR@10:0.4286,NDCG@10:0.2483) [0.2 s] *
+Epoch 2     loss=0.3754 [3.5 s]	dev=(HR@10:0.4733,NDCG@10:0.2913) [0.2 s] *
+Epoch 3     loss=0.2966 [3.5 s]	dev=(HR@10:0.4980,NDCG@10:0.3164) [0.2 s] *
+Epoch 4     loss=0.2308 [3.5 s]	dev=(HR@10:0.5087,NDCG@10:0.3329) [0.2 s] *
+Epoch 5     loss=0.1799 [3.6 s]	dev=(HR@10:0.5099,NDCG@10:0.3382) [0.3 s] *
+Epoch 6     loss=0.1428 [3.5 s]	dev=(HR@10:0.5098,NDCG@10:0.3418) [0.2 s] *
+Epoch 7     loss=0.1148 [3.5 s]	dev=(HR@10:0.5097,NDCG@10:0.3444) [0.2 s] *
+Epoch 8     loss=0.0979 [3.5 s]	dev=(HR@10:0.5080,NDCG@10:0.3480) [0.2 s] *
+Epoch 9     loss=0.0841 [3.6 s]	dev=(HR@10:0.5011,NDCG@10:0.3433) [0.3 s]
+Epoch 10    loss=0.0745 [3.9 s]	dev=(HR@10:0.5032,NDCG@10:0.3441) [0.3 s]
+Epoch 11    loss=0.0656 [4.9 s]	dev=(HR@10:0.4972,NDCG@10:0.3431) [0.4 s]
+Epoch 12    loss=0.0589 [5.6 s]	dev=(HR@10:0.4962,NDCG@10:0.3405) [0.4 s]
+Early stop at 12 based on dev result.
+
+Best Iter(dev)=    8	 dev=(HR@10:0.5080,NDCG@10:0.3480) [49.2 s] 
+Load model from /home/xuhaowei/下载/机器学习/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__SASRec__seed2027.pt
+RESULT {"tag": "Grocery_and_Gourmet_Food__SASRec__seed2027", "dataset": "Grocery_and_Gourmet_Food", "model": "SASRec", "attention_mode": null, "seed": 2027, "epochs_budget": 20, "parameters": 579456, "seconds": 53.29750848599906, "dev": {"HR@5": 0.4193174851849329, "NDCG@5": 0.3194710851991107, "HR@10": 0.5080035419930522, "NDCG@10": 0.3480160800765548, "HR@20": 0.6149444860704312, "NDCG@20": 0.37493768256061877}, "test": {"HR@5": 0.37408895851781215, "NDCG@5": 0.2743645557489395, "HR@10": 0.46767931339826985, "NDCG@10": 0.3045594188237572, "HR@20": 0.577072406511818, "NDCG@20": 0.332101615578106}, "n_train_sequences": 107211, "n_test": 14681, "config": {"path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/ReChorus/data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "num_heads": 1, "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/checkpoints/Grocery_and_Gourmet_Food__SASRec__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "attention_mode": "patt", "log_file": "/home/xuhaowei/\u4e0b\u8f7d/\u673a\u5668\u5b66\u4e60/PAtt-coursework/results/Grocery_and_Gourmet_Food__SASRec__seed2027.log"}}
