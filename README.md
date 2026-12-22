@@ -2,6 +2,8 @@
 
 本项目将 KDD 2024 论文 **Probabilistic Attention for Sequential Recommendation** 的作者公开代码中正在执行的核心注意力分支迁移到 **ReChorus 2.0**，与框架现有的 **SASRec、GRU4Rec** 在 **Grocery_and_Gourmet_Food、MovieLens-1M** 上比较。
 
+代码已上传至 [xhw-3/PAtt-ReChorus-coursework](https://github.com/xhw-3/PAtt-ReChorus-coursework)（私有仓库）。课程提交前需授予助教访问权限，或由仓库所有者调整可见性。
+
 **复现边界：这是核心机制在统一框架下的适配实验；没有复现原论文全部变体及原表格数值。** 原文全文端点返回403。明确改动、数据协议与尚未实现部分见 [REPRODUCTION.md](REPRODUCTION.md)。全部报告数字来自本机真实运行；不要求也不保证 PAtt 优于基线。
 
 ## 文件

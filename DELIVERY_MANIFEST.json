@@ -1,0 +1,27 @@
+{
+  "project": "PAtt core-mechanism adaptation in ReChorus",
+  "authors": [
+    {
+      "name": "徐颢玮",
+      "student_id": "24334142"
+    },
+    {
+      "name": "姚丹妮",
+      "student_id": "24334155"
+    }
+  ],
+  "group_number": null,
+  "repository": "https://github.com/xhw-3/PAtt-ReChorus-coursework",
+  "repository_visibility": "private",
+  "completed_main_runs": 18,
+  "completed_ablation_runs": 2,
+  "unit_tests_passed": 6,
+  "data_audit_passed": true,
+  "independent_metric_verification": "All metrics recomputed from saved scores and matched within 1e-12.",
+  "report": {
+    "body_cjk_characters": 3554,
+    "counting_scope": "摘要至结论与分工，排除封面与参考文献；保守只计汉字，不计英文、数字与标点"
+  },
+  "report_pdf_sha256": "e07524cac3223db2146e1be76816bf8c2ca5144bcc499ff9851c0e88a60ec6e8",
+  "reproduction_scope": "Author active core branch adapted to unified BPR; full paper, category kernel and original table reproduction not verified."
+}

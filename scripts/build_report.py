@@ -176,7 +176,7 @@ para('扩展分析对各样本候选中预测最高的十个槽位先按物品�
 heading('七、结论、局限与分工')
 para('本作业完成了概率注意力活动分支向ReChorus的接入，在两套框架支持数据上与两个现有序列模型进行了可追溯比较，并增加了结构消融、数值测试和数据审计。主要收获是把集合权重计算落成可运行张量程序，同时认识到候选构造、时间顺序与训练目标都会改变“复现成功”的含义。工程改进能提高实现可用性，但不足以证明提出了新的推荐算法。')
 para('主要局限包括无法核验受限的论文全文、未复现类别核、统一BPR与作者训练目标不同、只使用十步历史、训练预算有限，以及抽样评测对目录质量刻画不足。下一步应先取得全文逐式对照，再用类别元数据构造可验证的半正定核，开展全目录准确性与多样性联合评价，并对消融增加种子与验证集调参。每一项扩展都应保留独立配置和日志，使新增收益能够归因。')
-para('建议分工：成员一负责论文阅读、概率模块与数值测试；成员二负责数据处理、基线运行、结果汇总和报告排版；双方共同核对复现差异及答辩内容。此处是建议安排，提交前必须按实际贡献修改，并填写两位成员的姓名、学号与小组编号。代码仓库链接须上传成功后填入，当前包内没有虚构在线地址。')
+para('建议分工：成员一负责论文阅读、概率模块与数值测试；成员二负责数据处理、基线运行、结果汇总和报告排版；双方共同核对复现差异及答辩内容。此处是建议安排，提交前必须按实际贡献修改，并补充小组编号。两位成员姓名及学号已列在首页；私有代码仓库需要授予助教访问权限。')
 
 heading('参考文献与复现实物')
 para('[1] Liu Y, Walder C, Xie L, Liu Y. Probabilistic Attention for Sequential Recommendation. KDD 2024: 1956–1967. DOI: 10.1145/3637528.3671733。')
@@ -201,5 +201,5 @@ def page_number(canvas,document):
     canvas.setFont('Latin',8)
     canvas.drawCentredString(A4[0]/2,28,str(document.page))
     canvas.restoreState()
-SimpleDocTemplate(str(OUT/'报告.pdf'),pagesize=A4,rightMargin=52,leftMargin=52,topMargin=50,bottomMargin=45,title=title,author='课程作业小组（待填写）').build(story,onFirstPage=page_number,onLaterPages=page_number)
+SimpleDocTemplate(str(OUT/'报告.pdf'),pagesize=A4,rightMargin=52,leftMargin=52,topMargin=50,bottomMargin=45,title=title,author='、'.join(m.get('name') or '待填写' for m in members)).build(story,onFirstPage=page_number,onLaterPages=page_number)
 print('PDF and editable Markdown saved:',OUT)
