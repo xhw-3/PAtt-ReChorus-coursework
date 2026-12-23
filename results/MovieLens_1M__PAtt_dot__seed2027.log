@@ -1,0 +1,30 @@
+CONFIG {"path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\ReChorus\\data", "dataset": "MovieLens_1M", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "dot", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\checkpoints\\MovieLens_1M__PAtt_dot__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\results\\MovieLens_1M__PAtt_dot__seed2027.log"}
+Reading data from "D:\机器学习\论文\期末作业-小组编号待填-徐颢玮-姚丹妮\PAtt-coursework\ReChorus\data", dataset = "MovieLens_1M" 
+Counting dataset statistics...
+"# user": 6034, "# item": 3125, "# entry": 574376
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.2840 [34.8 s]	dev=(HR@10:0.6853,NDCG@10:0.4117) [0.2 s] *
+Epoch 2     loss=0.1779 [35.5 s]	dev=(HR@10:0.7370,NDCG@10:0.4655) [0.2 s] *
+Epoch 3     loss=0.1557 [41.3 s]	dev=(HR@10:0.7618,NDCG@10:0.4927) [0.2 s] *
+Epoch 4     loss=0.1429 [56.1 s]	dev=(HR@10:0.7735,NDCG@10:0.5081) [0.2 s] *
+Epoch 5     loss=0.1355 [46.5 s]	dev=(HR@10:0.7842,NDCG@10:0.5247) [0.3 s] *
+Epoch 6     loss=0.1309 [51.2 s]	dev=(HR@10:0.7955,NDCG@10:0.5321) [0.2 s] *
+Epoch 7     loss=0.1255 [46.5 s]	dev=(HR@10:0.8005,NDCG@10:0.5381) [0.2 s] *
+Epoch 8     loss=0.1230 [46.0 s]	dev=(HR@10:0.7952,NDCG@10:0.5327) [0.2 s]
+Epoch 9     loss=0.1202 [47.9 s]	dev=(HR@10:0.8000,NDCG@10:0.5431) [0.2 s] *
+Epoch 10    loss=0.1184 [45.9 s]	dev=(HR@10:0.8031,NDCG@10:0.5478) [0.2 s] *
+Epoch 11    loss=0.1166 [44.0 s]	dev=(HR@10:0.8076,NDCG@10:0.5499) [0.2 s] *
+Epoch 12    loss=0.1149 [44.6 s]	dev=(HR@10:0.8048,NDCG@10:0.5489) [0.2 s]
+Epoch 13    loss=0.1139 [44.3 s]	dev=(HR@10:0.8092,NDCG@10:0.5489) [0.2 s]
+Epoch 14    loss=0.1125 [43.7 s]	dev=(HR@10:0.8114,NDCG@10:0.5564) [0.2 s] *
+Epoch 15    loss=0.1120 [43.6 s]	dev=(HR@10:0.8112,NDCG@10:0.5586) [0.2 s] *
+Epoch 16    loss=0.1108 [42.0 s]	dev=(HR@10:0.8170,NDCG@10:0.5602) [0.2 s] *
+Epoch 17    loss=0.1087 [41.2 s]	dev=(HR@10:0.8136,NDCG@10:0.5614) [0.2 s] *
+Epoch 18    loss=0.1087 [39.9 s]	dev=(HR@10:0.8137,NDCG@10:0.5616) [0.2 s] *
+Epoch 19    loss=0.1087 [34.1 s]	dev=(HR@10:0.8122,NDCG@10:0.5586) [0.2 s]
+Epoch 20    loss=0.1075 [34.9 s]	dev=(HR@10:0.8102,NDCG@10:0.5596) [0.2 s]
+
+Best Iter(dev)=   18	 dev=(HR@10:0.8137,NDCG@10:0.5616) [867.9 s] 
+Load model from D:\机器学习\论文\期末作业-小组编号待填-徐颢玮-姚丹妮\PAtt-coursework\checkpoints\MovieLens_1M__PAtt_dot__seed2027.pt
+RESULT {"tag": "MovieLens_1M__PAtt_dot__seed2027", "dataset": "MovieLens_1M", "model": "PAtt", "attention_mode": "dot", "seed": 2027, "epochs_budget": 20, "parameters": 242496, "seconds": 871.5064245999997, "dev": {"HR@5": 0.6900894928737156, "NDCG@5": 0.5212246829284415, "HR@10": 0.8137222406363938, "NDCG@10": 0.5616235840508643, "HR@20": 0.9022207490884985, "NDCG@20": 0.5841239673303663}, "test": {"HR@5": 0.6478289691746768, "NDCG@5": 0.4845002164140636, "HR@10": 0.7757706330792178, "NDCG@10": 0.526264614295728, "HR@20": 0.8788531653960888, "NDCG@20": 0.552481968505238}, "n_train_sequences": 556274, "n_test": 6034, "config": {"path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\ReChorus\\data", "dataset": "MovieLens_1M", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "dot", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\checkpoints\\MovieLens_1M__PAtt_dot__seed2027.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\results\\MovieLens_1M__PAtt_dot__seed2027.log"}}

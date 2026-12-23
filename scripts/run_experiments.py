@@ -19,6 +19,8 @@ from helpers.BaseRunner import BaseRunner
 
 
 def run_one(dataset, model_name, seed, epochs, threads, mode='patt'):
+    for folder in ('results', 'checkpoints'):
+        (ROOT/folder).mkdir(exist_ok=True)
     torch.set_num_threads(threads)
     random.seed(seed)
     np.random.seed(seed)
@@ -29,7 +31,7 @@ def run_one(dataset, model_name, seed, epochs, threads, mode='patt'):
     for h in logging.root.handlers[:]:
         logging.root.removeHandler(h)
         h.close()
-    logging.basicConfig(level=logging.INFO, handlers=[logging.FileHandler(log), logging.StreamHandler(sys.stdout)], format='%(message)s')
+    logging.basicConfig(level=logging.INFO, handlers=[logging.FileHandler(log, mode='w', encoding='utf8'), logging.StreamHandler(sys.stdout)], format='%(message)s')
     p = argparse.ArgumentParser()
     p = SeqReader.parse_data_args(p)
     p = BaseRunner.parse_runner_args(p)
@@ -86,9 +88,13 @@ if __name__ == '__main__':
                 tag=f'{dataset}__{model}{"_"+args.mode if model=="PAtt" else ""}__seed{seed}'
                 existing=ROOT/'results'/(tag+'.json')
                 if existing.exists():
-                    previous=json.loads(existing.read_text())
+                    previous=json.loads(existing.read_text(encoding='utf8'))
                     if 'test' not in previous:
                         raise RuntimeError(f'Incomplete or running experiment: {existing}. Check its log and back up the stale result before retrying.')
+                    if previous['epochs_budget'] != args.epochs or not all(
+                        path.is_file() for path in [ROOT/'checkpoints'/(tag+'.pt'), ROOT/'results'/(tag+'.log'),
+                                                    ROOT/'results'/(tag+'_predictions.npz')]):
+                        raise RuntimeError(f'Budget mismatch or missing files for {tag}. Back up previous files before retraining.')
                     print('Already completed:',tag,flush=True)
                     continue
                 run_one(dataset,model,seed,args.epochs,args.threads,args.mode)

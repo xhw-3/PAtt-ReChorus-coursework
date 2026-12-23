@@ -1,0 +1,30 @@
+CONFIG {"path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\ReChorus\\data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "dot", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\checkpoints\\Grocery_and_Gourmet_Food__PAtt_dot__seed2028.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\results\\Grocery_and_Gourmet_Food__PAtt_dot__seed2028.log"}
+Reading data from "D:\机器学习\论文\期末作业-小组编号待填-徐颢玮-姚丹妮\PAtt-coursework\ReChorus\data", dataset = "Grocery_and_Gourmet_Food" 
+Counting dataset statistics...
+"# user": 14681, "# item": 8713, "# entry": 151254
+Appending history info...
+Optimizer: Adam
+Epoch 1     loss=0.5049 [12.9 s]	dev=(HR@10:0.4305,NDCG@10:0.2547) [0.7 s] *
+Epoch 2     loss=0.3843 [8.7 s]	dev=(HR@10:0.4580,NDCG@10:0.2815) [0.5 s] *
+Epoch 3     loss=0.3278 [8.2 s]	dev=(HR@10:0.4817,NDCG@10:0.3056) [0.5 s] *
+Epoch 4     loss=0.2706 [7.9 s]	dev=(HR@10:0.4974,NDCG@10:0.3188) [0.6 s] *
+Epoch 5     loss=0.2240 [8.4 s]	dev=(HR@10:0.5014,NDCG@10:0.3254) [0.5 s] *
+Epoch 6     loss=0.1881 [8.6 s]	dev=(HR@10:0.5058,NDCG@10:0.3309) [0.5 s] *
+Epoch 7     loss=0.1605 [7.8 s]	dev=(HR@10:0.5131,NDCG@10:0.3383) [0.5 s] *
+Epoch 8     loss=0.1382 [7.4 s]	dev=(HR@10:0.5130,NDCG@10:0.3383) [0.6 s] *
+Epoch 9     loss=0.1227 [7.3 s]	dev=(HR@10:0.5150,NDCG@10:0.3430) [0.6 s] *
+Epoch 10    loss=0.1108 [7.9 s]	dev=(HR@10:0.5116,NDCG@10:0.3436) [0.7 s] *
+Epoch 11    loss=0.1009 [7.9 s]	dev=(HR@10:0.5143,NDCG@10:0.3444) [0.5 s] *
+Epoch 12    loss=0.0944 [7.6 s]	dev=(HR@10:0.5141,NDCG@10:0.3445) [0.5 s] *
+Epoch 13    loss=0.0878 [7.5 s]	dev=(HR@10:0.5088,NDCG@10:0.3416) [0.5 s]
+Epoch 14    loss=0.0815 [7.2 s]	dev=(HR@10:0.5115,NDCG@10:0.3436) [0.5 s]
+Epoch 15    loss=0.0788 [7.2 s]	dev=(HR@10:0.5132,NDCG@10:0.3453) [0.5 s] *
+Epoch 16    loss=0.0751 [6.9 s]	dev=(HR@10:0.5076,NDCG@10:0.3444) [0.5 s]
+Epoch 17    loss=0.0722 [7.0 s]	dev=(HR@10:0.5100,NDCG@10:0.3473) [0.6 s] *
+Epoch 18    loss=0.0674 [7.0 s]	dev=(HR@10:0.5077,NDCG@10:0.3475) [0.4 s] *
+Epoch 19    loss=0.0650 [7.0 s]	dev=(HR@10:0.5082,NDCG@10:0.3449) [0.4 s]
+Epoch 20    loss=0.0652 [6.8 s]	dev=(HR@10:0.5051,NDCG@10:0.3445) [0.4 s]
+
+Best Iter(dev)=   18	 dev=(HR@10:0.5077,NDCG@10:0.3475) [167.8 s] 
+Load model from D:\机器学习\论文\期末作业-小组编号待填-徐颢玮-姚丹妮\PAtt-coursework\checkpoints\Grocery_and_Gourmet_Food__PAtt_dot__seed2028.pt
+RESULT {"tag": "Grocery_and_Gourmet_Food__PAtt_dot__seed2028", "dataset": "Grocery_and_Gourmet_Food", "model": "PAtt", "attention_mode": "dot", "seed": 2028, "epochs_budget": 20, "parameters": 600128, "seconds": 175.16431930000044, "dev": {"HR@5": 0.41611606838771203, "NDCG@5": 0.31795014426498924, "HR@10": 0.5077310809890334, "NDCG@10": 0.34748230582244294, "HR@20": 0.6205299366528165, "NDCG@20": 0.37592582222916215}, "test": {"HR@5": 0.37333969075676043, "NDCG@5": 0.27938210894021537, "HR@10": 0.4657720863701383, "NDCG@10": 0.30911548997007127, "HR@20": 0.5765274845037804, "NDCG@20": 0.3370583745876415}, "n_train_sequences": 107211, "n_test": 14681, "config": {"path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\ReChorus\\data", "dataset": "Grocery_and_Gourmet_Food", "sep": "\t", "epoch": 20, "check_epoch": 1, "test_epoch": -1, "early_stop": 5, "lr": 0.001, "l2": 1e-05, "batch_size": 512, "eval_batch_size": 512, "optimizer": "Adam", "num_workers": 0, "pin_memory": 0, "topk": "5,10,20", "metric": "HR,NDCG", "main_metric": "NDCG@10", "emb_size": 64, "num_layers": 1, "attention_mode": "dot", "history_max": 10, "num_neg": 1, "dropout": 0.2, "test_all": 0, "model_path": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\checkpoints\\Grocery_and_Gourmet_Food__PAtt_dot__seed2028.pt", "buffer": 1, "device": "cpu", "train": 1, "num_heads": 1, "log_file": "D:\\\u673a\u5668\u5b66\u4e60\\\u8bba\u6587\\\u671f\u672b\u4f5c\u4e1a-\u5c0f\u7ec4\u7f16\u53f7\u5f85\u586b-\u5f90\u98a2\u73ae-\u59da\u4e39\u59ae\\PAtt-coursework\\results\\Grocery_and_Gourmet_Food__PAtt_dot__seed2028.log"}}

@@ -37,10 +37,10 @@ def prepare(archive):
         if phase!='train':
             rng=np.random.default_rng(seed)
             part['neg_items']=[rng.choice(np.setdiff1d(all_items,list(clicked[u])),99,replace=False).tolist() for u in part.user_id]
-        part.to_csv(dest/(phase+'.csv'),sep='\t',index=False)
+        part.to_csv(dest/(phase+'.csv'),sep='\t',index=False,lineterminator='\n')
     meta=movies[movies.original_item.isin(items)].copy()
     meta['item_id']=meta.original_item.map(items)
-    meta[['item_id','original_item','genres']].to_csv(dest/'genres.csv',sep='\t',index=False)
+    meta[['item_id','original_item','genres']].to_csv(dest/'genres.csv',sep='\t',index=False,lineterminator='\n')
     (dest/'id_mapping.json').write_text(json.dumps({'users':users,'items':items}),encoding='utf8')
     print(f'Prepared {len(df)} interactions, {len(users)} users, {len(items)} items.')
 

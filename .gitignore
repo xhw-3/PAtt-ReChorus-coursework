@@ -6,3 +6,9 @@ ReChorus/data/*/*.csv
 ReChorus/data/*/ml-1m/
 ReChorus/data/*/*.zip
 results/*_predictions.npz
+
+ReChorus/data/*/id_mapping.json
+report/accuracy.pdf
+report/accuracy.svg
+提交前检查.md
+答辩要点.md

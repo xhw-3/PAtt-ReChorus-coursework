@@ -41,7 +41,7 @@ def verify_and_extend(record):
         unique=set(map(int,row))
         distinct_item_counts.append(len(unique))
         category_counts.append(len(set().union(*(mapping[i] for i in unique))))
-    log=(ROOT/'results'/(record['tag']+'.log')).read_text()
+    log=(ROOT/'results'/(record['tag']+'.log')).read_text(encoding='utf8')
     best=re.search(r'Best Iter\(dev\)=\s*(\d+)',log)
     epochs=re.findall(r'^Epoch\s+(\d+)\s+loss=',log,re.MULTILINE)
     record['best_epoch']=int(best.group(1))
@@ -58,13 +58,19 @@ def main():
         for model in MODELS:
             for seed in SEEDS:
                 tag=f'{dataset}__{model}{"_patt" if model=="PAtt" else ""}__seed{seed}'
-                record=json.loads((ROOT/'results'/(tag+'.json')).read_text())
+                record=json.loads((ROOT/'results'/(tag+'.json')).read_text(encoding='utf8'))
                 assert 'test' in record, f'Run not completed: {tag}'
                 records.append(verify_and_extend(record))
     ablations=[]
     for dataset in DATASETS:
-        tag=f'{dataset}__PAtt_dot__seed2026'
-        ablations.append(verify_and_extend(json.loads((ROOT/'results'/(tag+'.json')).read_text())))
+        for seed in SEEDS:
+            tag=f'{dataset}__PAtt_dot__seed{seed}'
+            record=verify_and_extend(json.loads((ROOT/'results'/(tag+'.json')).read_text(encoding='utf8')))
+            with np.load(ROOT/'results'/(tag+'_predictions.npz')) as dot, np.load(
+                    ROOT/'results'/(tag.replace('_dot__','_patt__')+'_predictions.npz')) as patt:
+                for key in ('users','candidates'):
+                    np.testing.assert_array_equal(dot[key],patt[key])
+            ablations.append(record)
     rows=[]
     for dataset in DATASETS:
         for model in MODELS:
@@ -79,9 +85,18 @@ def main():
             row['best_epochs']=[r['best_epoch'] for r in runs]
             rows.append(row)
     summary={'records':records,'aggregate':rows,'ablations':ablations,'environment':{'python':sys.version,'torch':torch.__version__,'numpy':np.__version__,'pandas':pd.__version__,'platform':platform.platform(),'cuda_available':torch.cuda.is_available()},'metric_verification':'All metrics recomputed from saved scores and matched within 1e-12.'}
+    previous=ROOT/'results/summary.json'
+    if previous.exists():
+        old=json.loads(previous.read_text(encoding='utf8'))
+        if old.get('records')==records:
+            summary['additional_environment']=old.get('additional_environment',summary['environment'])
+            summary['additional_tags']=old.get('additional_tags',[r['tag'] for r in ablations if r not in old['ablations']])
+            summary['environment']=old['environment']
     (ROOT/'results/summary.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
     pd.DataFrame(rows).to_csv(ROOT/'results/summary.csv',index=False)
     print(pd.DataFrame(rows)[['dataset','model','HR@10_mean','NDCG@10_mean','NDCG@10_std']].to_string(index=False))
+    from check_metrics import check
+    check(export=True)
     print(summary['metric_verification'])
 
 
